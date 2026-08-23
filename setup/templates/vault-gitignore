@@ -1,0 +1,4 @@
+# Open this folder ({{KNOWLEDGE_DIR}}/{{VAULT}}/) as your Obsidian vault.
+# Obsidian's per-machine config and trash are not part of the knowledge — don't commit them.
+.obsidian/
+.trash/

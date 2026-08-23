@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Weekly review",
+  "type": "object",
+  "required": ["date", "projects", "next_week"],
+  "properties": {
+    "date": { "type": "string", "format": "date" },
+    "inbox_remaining": { "type": "integer" },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "status", "next_step"],
+        "properties": {
+          "name": { "type": "string" },
+          "status": { "type": "string" },
+          "next_step": { "type": "string" },
+          "blockers": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "priority_drift": { "type": "array", "items": { "type": "string" } },
+    "decisions_filed": { "type": "array", "items": { "type": "string" } },
+    "next_week": { "type": "array", "items": { "type": "string" } },
+    "pending_approvals": { "type": "array", "items": { "type": "string" } }
+  }
+}

@@ -1,0 +1,4 @@
+# Open this folder (04-knowledge/WorkOSWiki/) as your Obsidian vault.
+# Obsidian's per-machine config and trash are not part of the knowledge — don't commit them.
+.obsidian/
+.trash/

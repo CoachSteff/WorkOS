@@ -1,0 +1,7 @@
+# raw/ holds immutable primary material that may be personal or copyrighted.
+# Never commit its contents — the {{VAULT}}/ layer is the anonymous, shareable output.
+*
+!.gitignore
+!README.md
+!*/
+!**/.gitkeep

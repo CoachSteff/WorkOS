@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Meeting to actions result",
+  "type": "object",
+  "required": ["meeting", "date", "actions"],
+  "properties": {
+    "meeting": { "type": "string" },
+    "date": { "type": "string", "format": "date" },
+    "decisions": { "type": "array", "items": { "type": "string" } },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["description", "owner", "due", "status", "approval_required"],
+        "properties": {
+          "description": { "type": "string" },
+          "owner": { "type": ["string", "null"] },
+          "due": { "type": ["string", "null"], "format": "date" },
+          "status": { "type": "string", "enum": ["todo", "in-progress", "blocked", "done"] },
+          "approval_required": { "type": "boolean" },
+          "source": { "type": "string" }
+        }
+      }
+    },
+    "open_questions": { "type": "array", "items": { "type": "string" } }
+  }
+}

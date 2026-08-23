@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Inbox triage result",
+  "type": "object",
+  "required": ["items"],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "type", "destination", "user_specific"],
+        "properties": {
+          "source": { "type": "string" },
+          "type": { "type": "string" },
+          "destination": { "type": "string" },
+          "filename": { "type": "string" },
+          "user_specific": { "type": "boolean" },
+          "duplicate_of": { "type": ["string", "null"] },
+          "approved": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

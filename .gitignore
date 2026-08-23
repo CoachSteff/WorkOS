@@ -1,0 +1,34 @@
+# --- Personal context: ship only templates, never real data ---
+# Everything under 01-context/ is ignored except the README, the *.example.* templates,
+# and the examples/ placeholder. Your filled-in working files can never be committed.
+01-context/*
+!01-context/README.md
+!01-context/*.example.md
+!01-context/*.example.txt
+!01-context/examples/
+01-context/examples/*
+!01-context/examples/.gitkeep
+
+# Optional private files (opt-in — see 01-context/README.md)
+**/private/
+**/confidential/
+**/secrets/
+*.local.md
+
+# Credentials and local configuration
+.env
+.env.*
+*.pem
+*.key
+*.token
+credentials.json
+secrets.json
+
+# OS and tool files
+.DS_Store
+.claude/settings.local.json
+
+# Temporary and generated data
+tmp/
+.cache/
+*.log

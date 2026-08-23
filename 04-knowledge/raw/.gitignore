@@ -1,0 +1,8 @@
+# raw/ holds immutable primary material that may be personal or copyrighted.
+# Never commit its contents — the WorkOSWiki/ layer is the anonymous, shareable output.
+# Mirrors how private material is kept out of version control.
+*
+!.gitignore
+!README.md
+!*/
+!**/.gitkeep
