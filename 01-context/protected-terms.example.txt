@@ -6,6 +6,9 @@
 # Lines starting with '#' and blank lines are ignored. Matching is case-insensitive.
 # Add your real name, company, client names, domains, and product names below.
 #
+# Note: if you credit yourself as the author in LICENSE / README, do NOT add that same
+# author name here — it would flag your own intentional public credit as a leak.
+#
 # Examples (delete and replace with your own):
 # Jane Doe
 # Acme Corp

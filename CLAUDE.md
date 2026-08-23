@@ -27,6 +27,11 @@ When personalisation is needed, read only the narrowest relevant file under `01-
 
 Do not infer, invent, or expose personal identity in any instruction file.
 
+**One intentional exception:** authorship and license attribution. The project author's name
+appears by design in `LICENSE` and in the README's license/credits section (this is public
+attribution required by the licence, not private working data). Do not add the author's own name to
+`01-context/protected-terms.txt`, or the privacy scan will flag that intentional credit.
+
 ## Session protocol
 
 At the start of any substantive task in this Work OS:

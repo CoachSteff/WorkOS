@@ -258,6 +258,8 @@ templates — private material stays in `raw/` (git-ignored) and personal identi
 - **Anonymous instruction layer.** No name, company, client, email, location, or personal
   preference in `CLAUDE.md`, `.claude/**`, `07-agents/**`, `08-workflows/**`, `05-templates/**`,
   this guide, or the KB vault/schema/templates. All personal data lives under `01-context/` only.
+  The one intentional exception is **authorship/license attribution** — the author's name in
+  `LICENSE` and the README's license/credits section — which is public by design.
 - **Personal zone is separate and never committed.** `01-context/` holds your data and is never
   scanned as the anonymous surface. Only the `*.example.*` templates, the README, and
   `examples/.gitkeep` are tracked; every working file you fill in is git-ignored, so personal

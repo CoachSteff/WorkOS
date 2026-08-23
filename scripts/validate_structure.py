@@ -39,6 +39,7 @@ REQUIRED_FILES = [
     "CLAUDE.md",
     "README.md",
     "AGENTS.md",
+    "LICENSE",
     ".gitignore",
     ".claude/settings.json",
     "01-context/README.md",
