@@ -9,6 +9,7 @@ Work OS, with a clean separation between an **anonymous, reusable instruction la
   <img src="docs/assets/workos-cartoon.jpeg" alt="Cartoon: on the left, a person clutches their head beside a laptop reading 'Context not saved' — lost context, every single new chat. On the right, a confident figure gestures at folders labelled WORK, PROFILE, PROJECTS and a STYLE file next to a 'WORK OS' USB stick marked CC BY-SA 4.0, with the caption: AI gets useful when it understands your situation, not when it gets smarter — build a system with files you own. Free WorkOS." width="800">
 </p>
 
+[![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)](https://github.com/CoachSteff/WorkOS/releases)
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-blue.svg)](LICENSE)
 ![Use this template](https://img.shields.io/badge/GitHub-Use%20this%20template-2ea44f?logo=github)
 ![Works with Claude Code and Cowork](https://img.shields.io/badge/Works%20with-Claude%20Code%20%C2%B7%20Cowork-8A63D2)
