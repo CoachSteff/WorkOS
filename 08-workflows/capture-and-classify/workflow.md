@@ -9,7 +9,7 @@ See `inputs.md`.
 ## Stages
 1. **Enumerate** — list items in `00-inbox/`.
 2. **Classify** — apply the `capture-and-classify` skill and its `classification-rules.md`.
-3. **Anonymity gate** — route any user-specific item to `01-context/` only.
+3. **Personal-zone routing** — route any personal item to `01-context/`, where your own data belongs.
 4. **Propose** — present a triage table (item → destination → filename → flags).
 5. **Approval** — wait for human approval. [APPROVAL POINT]
 6. **Apply** — move approved items; report results.

@@ -4,6 +4,10 @@ description: Audit the Work OS structure and anonymity, and report issues.
 
 # /audit-workos
 
+> **Optional — most useful before sharing or contributing.** The structure check is fine to run any
+> time; the anonymity portion matters when you plan to share your instruction files or contribute
+> upstream, not for everyday use.
+
 Check the health of the Work OS.
 
 1. Run structure validation: `python3 scripts/validate_structure.py` and summarise gaps.

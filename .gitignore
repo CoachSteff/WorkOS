@@ -54,3 +54,6 @@ secrets.json
 tmp/
 .cache/
 *.log
+
+# graphify knowledge-graph build artifacts (regenerate with /graphify)
+graphify-out/

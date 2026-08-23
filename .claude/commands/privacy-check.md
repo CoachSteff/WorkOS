@@ -4,6 +4,10 @@ description: Scan anonymous/instruction files for leaked personal or sensitive d
 
 # /privacy-check
 
+> **Optional — a pre-share check, not daily hygiene.** Reach for this only before you share your
+> instruction files, publish the template, or contribute upstream. Your own data under `01-context/`
+> is never scanned and is not what this looks for.
+
 Run the privacy scanner over the anonymous surface of the Work OS.
 
 1. Run `python3 scripts/privacy_check.py`.

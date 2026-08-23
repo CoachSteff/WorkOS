@@ -2,7 +2,7 @@
 
 This folder holds two agent-driven installers:
 
-- **[`SETUP.md`](SETUP.md)** — build (or understand) the whole **Anonymous AI Work OS**: the folder
+- **[`SETUP.md`](SETUP.md)** — build (or understand) the whole **Private AI Work OS**: the folder
   structure, anonymous instruction layer, `01-context/` personal zone, agents, skills, commands,
   workflows, privacy scripts, and tests. Start here.
 - **[`LLMWIKI.md`](LLMWIKI.md)** — *optional* add-on. Turn `04-knowledge/` into a Karpathy-style

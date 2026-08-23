@@ -1,4 +1,4 @@
-# WorkOS — Anonymous AI Work OS
+# WorkOS — Your Private AI Work OS
 
 A portable, file-based **work operating system** you drive with an AI agent — Claude Code, Claude
 Cowork, or any agent that can read your files. Clone it, fill in your context, and it becomes *your*
@@ -49,6 +49,10 @@ Two design rules make that possible:
 - **Your data lives only under `01-context/`.** You personalise the system by editing context
   files, never by editing instructions. Those working files are git-ignored, so personal data is
   never committed.
+
+This split keeps the template *shareable* — it is not a restriction on you. Real names, clients, and
+preferences in `01-context/` are exactly what belongs there, not a leak. The anonymity rule governs
+only the instruction layer you might share or contribute back — not your everyday work.
 
 ## What's inside
 
@@ -178,18 +182,27 @@ python3 tests/run_tests.py               # structure + privacy + scanner self-te
 > **Windows / Python:** if `python3` isn’t found, use `python`. The scripts use only the Python 3
 > standard library and relative paths, so they run identically on macOS, Linux, and Windows.
 
+The structure check is handy any time. The **privacy scan** matters most before you *share your
+instruction files or contribute upstream* — for your own daily use you can skip it.
+
 ## For educators & students
 
 This repo is a **GitHub template** — click **“Use this template”** to get your own copy with a
 clean history, then work through [`setup/SETUP.md`](setup/SETUP.md). Nothing here contains anyone’s
 personal data; each learner fills in their own `01-context/`, which stays private on their machine.
 
+**This is *your* instance — put your real context in `01-context/` and use it freely.** The
+anonymity rules exist only to keep the template reusable for the next person; they don’t police your
+own data, and you won’t trip over privacy warnings during normal daily use.
+
 ## Privacy & safety
 
 - **Personal data never ships.** Only `01-context/*.example.*` templates, the README, and
   `examples/.gitkeep` are tracked; your filled-in files are git-ignored.
-- **Anonymity is checkable.** `scripts/privacy_check.py` scans the instruction layer for leaked
-  emails, tokens, home paths, and any terms you list in `01-context/protected-terms.txt`.
+- **Anonymity is checkable — when you need it.** Planning to share your instruction files or
+  contribute upstream? `scripts/privacy_check.py` scans the *instruction layer* (never your
+  `01-context/`) for leaked emails, tokens, home paths, and any terms you list in
+  `01-context/protected-terms.txt`. It’s an optional pre-share check, not daily hygiene.
 - **Safe by default.** The agent does read-only work and drafts freely, but sending, publishing,
   purchasing, deleting, or any external side effect requires your explicit approval
   (see the approval policy in [`CLAUDE.md`](CLAUDE.md)).

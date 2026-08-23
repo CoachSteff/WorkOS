@@ -1,8 +1,13 @@
 # 01-context — your context
 
-This is the **only** place personal data belongs. Instruction files (`CLAUDE.md`, `.claude/**`,
-`07-agents/**`, `08-workflows/**`, `05-templates/**`) stay anonymous and reusable — they reference
-this folder instead of embedding anything about you.
+This is **your** data zone — put your real profile, clients, priorities, and preferences here. That
+is exactly what belongs in `01-context/`, not a privacy violation. This folder is git-ignored, so
+nothing here is ever committed.
+
+Instruction files (`CLAUDE.md`, `.claude/**`, `07-agents/**`, `08-workflows/**`, `05-templates/**`)
+stay anonymous and reusable — they reference this folder instead of embedding anything about you.
+That anonymity keeps the *shareable* template reusable for the next person; it is not a rule about
+what you keep here.
 
 ## Get started: copy the templates
 

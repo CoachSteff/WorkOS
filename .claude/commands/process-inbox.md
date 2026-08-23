@@ -8,7 +8,7 @@ Process `00-inbox/` end to end.
 
 1. For each inbox item, apply the `capture-and-classify` skill:
    - determine type and destination via `classification-rules.md`;
-   - flag any user-specific data (must go to `01-context/`);
+   - route any personal data to the personal zone (`01-context/`);
    - detect duplicates.
 2. Present a triage table (item → destination → filename → flags) and **ask for approval** before
    moving anything.

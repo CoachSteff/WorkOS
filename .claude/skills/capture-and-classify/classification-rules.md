@@ -18,10 +18,12 @@ still unclear, leave it in `00-inbox/` and ask.
 | A finished or draft deliverable for others | `09-outputs/` (drafts / final) |
 | Completed or stale material to retain but retire | `10-archive/` |
 
-## Anonymity gate (always applies)
-If an item contains a real name, company, client, email, location, or personal preference, it may
-only be filed under `01-context/`. It must never enter `CLAUDE.md`, `.claude/**`,
-`05-templates/`, `07-agents/`, or `08-workflows/`.
+## Personal data goes in the personal zone
+Personal context — a real name, company, client, email, location, or personal preference — belongs
+under `01-context/` (git-ignored), the home for your own data. Keep it out of the *shareable
+instruction layer* (`CLAUDE.md`, `.claude/**`, `05-templates/`, `07-agents/`, `08-workflows/`) so
+the template stays reusable if you ever publish or contribute it. This is about *where personal data
+lives*, not a restriction on keeping it — filing it in `01-context/` is expected, not a leak.
 
 ## Naming
 `YYYY-MM-DD-short-kebab-title.md`. Keep titles descriptive and lowercase.

@@ -1,4 +1,4 @@
-# Anonymous AI Work OS
+# Your Private AI Work OS
 
 ## Purpose
 
@@ -9,29 +9,10 @@ other file-capable AI agent.
 The instruction layer stays **anonymous and reusable**: no personal data lives in the instruction
 or configuration files, so the same agents, skills, workflows, and templates work for anyone.
 
-## Identity and privacy rule
-
-Never place user-specific information in:
-- CLAUDE.md files;
-- .claude/agents/;
-- .claude/skills/;
-- .claude/commands/;
-- .claude/rules/;
-- workflow definitions;
-- public documentation;
-- reusable templates.
-
-User-specific information belongs only in the appropriate files under:
-- 01-context/
-
-When personalisation is needed, read only the narrowest relevant file under `01-context/`.
-
-Do not infer, invent, or expose personal identity in any instruction file.
-
-**One intentional exception:** authorship and license attribution. The project author's name
-appears by design in `LICENSE` and in the README's license/credits section (this is public
-attribution required by the licence, not private working data). Do not add the author's own name to
-`01-context/protected-terms.txt`, or the privacy scan will flag that intentional credit.
+This is **your** instance: your real context lives under `01-context/` (git-ignored), and that is
+exactly where it belongs. The anonymity of the instruction layer is about keeping the *shareable*
+template reusable — it does not police your own data. See
+[Keeping the shareable layer reusable](#keeping-the-shareable-layer-reusable) below.
 
 ## Session protocol
 
@@ -120,6 +101,28 @@ and must not contain user-specific information.
 Skills describe repeatable procedures.
 They must not contain user identity, personal biography, client names, or private examples.
 Read context files under 01-context/ when a skill needs personalisation.
+
+## Keeping the shareable layer reusable
+
+This template is meant to be shared and reused, so its **instruction layer** stays anonymous — no
+names, companies, clients, emails, locations, or personal preferences in:
+- CLAUDE.md files;
+- .claude/agents/, .claude/skills/, .claude/commands/, .claude/rules/;
+- workflow definitions (08-workflows/);
+- portable agent specs (07-agents/) and reusable templates (05-templates/);
+- public documentation.
+
+**This protects the shareable layer, not your data.** Your real context lives under `01-context/`
+(git-ignored) — names, clients, priorities, and preferences there are exactly what belongs there,
+not a leak. You only need this rule when editing shared instruction files or **contributing
+improvements upstream**; your everyday work under `01-context/`, `03-projects/`, `09-outputs/`, and
+the rest is unaffected. When personalisation is needed, read only the narrowest relevant file under
+`01-context/`, and never copy its contents into an instruction file.
+
+**One intentional exception:** authorship and license attribution. The project author's name
+appears by design in `LICENSE` and in the README's license/credits section (this is public
+attribution required by the licence, not private working data). Do not add the author's own name to
+`01-context/protected-terms.txt`, or the privacy scan will flag that intentional credit.
 
 ## Safety rules
 

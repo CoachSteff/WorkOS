@@ -1,4 +1,4 @@
-# SETUP — Build an Anonymous AI Work OS
+# SETUP — Build Your Private AI Work OS
 
 **Audience:** an AI coding agent (e.g. Claude Code) with file-write and shell access.
 **Goal:** scaffold a portable, file-based **Work OS** whose *instruction layer is anonymous and
@@ -16,6 +16,11 @@ creating anything. Build in the phase order of §3. Keep the invariants in §6 t
 > **Already have this repo?** Then the structure exists. You don't need to scaffold — just help the
 > user fill in `01-context/` and run the verification in §4. Use this guide when building a Work OS
 > somewhere new, or to understand how the pieces fit.
+
+> **This becomes the user's own instance.** Their real context goes in `01-context/` and that is
+> exactly where it belongs — not a leak. The anonymity rule below keeps the *shareable instruction
+> layer* reusable for the next person; it does not restrict what the user puts in `01-context/`, and
+> the privacy scan is a pre-share / contribution check, not everyday hygiene.
 
 ---
 
