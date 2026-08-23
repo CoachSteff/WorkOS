@@ -1,12 +1,13 @@
 # WorkOS — Anonymous AI Work OS
 
-A portable, file-based **work operating system** you drive with an AI agent (Claude Code, or any
-agent with file access). Clone it, fill in your context, and it becomes *your* Work OS — with a
-clean separation between an **anonymous, reusable instruction layer** and your **private context**.
+A portable, file-based **work operating system** you drive with an AI agent — Claude Code, Claude
+Cowork, or any agent that can read your files. Clone it, fill in your context, and it becomes *your*
+Work OS, with a clean separation between an **anonymous, reusable instruction layer** and your
+**private context**.
 
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-blue.svg)](LICENSE)
 ![Use this template](https://img.shields.io/badge/GitHub-Use%20this%20template-2ea44f?logo=github)
-![Built for Claude Code](https://img.shields.io/badge/Built%20for-Claude%20Code-8A63D2)
+![Works with Claude Code and Cowork](https://img.shields.io/badge/Works%20with-Claude%20Code%20%C2%B7%20Cowork-8A63D2)
 ![Cross-platform](https://img.shields.io/badge/OS-macOS%20%C2%B7%20Linux%20%C2%B7%20Windows-informational)
 
 > Built as a teaching template for professional knowledge workers. Use it as-is, or fork it and
@@ -19,6 +20,7 @@ clean separation between an **anonymous, reusable instruction layer** and your *
 - [Repository structure](#repository-structure)
 - [Quick start](#quick-start)
 - [How it works](#how-it-works)
+- [Works with](#works-with)
 - [Skills & agents](#skills--agents)
 - [Optional: Obsidian / OKF knowledge wiki](#optional-obsidian--okf-knowledge-wiki)
 - [Verifying the install](#verifying-the-install)
@@ -123,6 +125,24 @@ At the start of any substantive task, the agent follows the **Session protocol**
 version-controlled in `CLAUDE.md`, so you improve the whole system by editing one file — never by
 rewriting a long prompt in a settings box.
 
+## Works with
+
+The Work OS is just files and Markdown, so it runs with any AI agent that can read your files:
+
+- **Claude Code** — first-class. It auto-loads `CLAUDE.md` and can use the native `.claude/` slash
+  commands and subagents. Nothing to configure.
+- **Claude Cowork** — add the Work OS folder to your Cowork workspace and paste the master prompt
+  from [`setup/custom-instructions.md`](setup/custom-instructions.md) into Custom Instructions. The
+  Session protocol, your `01-context/`, the skills, and the workflows all apply.
+- **claude.ai / Desktop** — the same master prompt; if the surface can't read files directly, it
+  asks you to paste the relevant one.
+- **Other agents & automation (MCP, n8n, local models)** — point them at the same files.
+
+The `.claude/` folder adds Claude Code-native conveniences (slash commands, subagents). On other
+surfaces the *same procedures* live as the skills (`.claude/skills/`, `SKILL.md`) and workflow specs
+(`08-workflows/`) the agent reads — so behaviour carries across even where the slash-command UI
+doesn't exist.
+
 ## Skills & agents
 
 | Situation | Use |
@@ -199,5 +219,6 @@ Suggested attribution:
 
 Created by **Steff Vanhaverbeke** — [github.com/CoachSteff](https://github.com/CoachSteff).
 
-Built to be driven by [Claude Code](https://claude.com/claude-code). The optional knowledge wiki
-draws on the [Open Knowledge Format](https://okf.md/) and Andrej Karpathy’s “LLM wiki” idea.
+Built to be driven by Claude — via [Claude Code](https://claude.com/claude-code), Claude Cowork,
+claude.ai, or any file-capable agent. The optional knowledge wiki draws on the
+[Open Knowledge Format](https://okf.md/) and Andrej Karpathy’s “LLM wiki” idea.

@@ -3,7 +3,8 @@
 ## Purpose
 
 This repository is a portable, file-based AI Work OS. Clone it, fill in your own context under
-`01-context/`, and use it as your personal work system with Claude Code (or another AI agent).
+`01-context/`, and use it as your personal work system with Claude Code, Claude Cowork, or any
+other file-capable AI agent.
 
 The instruction layer stays **anonymous and reusable**: no personal data lives in the instruction
 or configuration files, so the same agents, skills, workflows, and templates work for anyone.

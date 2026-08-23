@@ -15,6 +15,9 @@ this box.
 2. Copy everything in the box into **Settings → Custom Instructions** (or a Project's instructions).
 3. That's it. Update behaviour later by editing `CLAUDE.md` in the repo, not this text.
 
+> **Claude Cowork:** make sure the Work OS folder is part of your Cowork workspace so Claude can
+> read `CLAUDE.md` and `01-context/`; then set `<WORKOS_ROOT>` to that folder.
+
 ## Paste this
 
 ```
