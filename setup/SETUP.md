@@ -40,6 +40,20 @@ repo (claude.ai, Desktop, Cowork), the user pastes the thin **master prompt** fr
 `setup/custom-instructions.md` into Claude's Custom Instructions — it just routes Claude to
 `CLAUDE.md` + `01-context/`. Keep behaviour changes in `CLAUDE.md`, never in that pasted box.
 
+**Template vs. your working copy.** This repo (the one you share/publish) is a *template*: its
+`.gitignore` ignores all personal content — `01-context/` working files **and** work-product under
+`00-inbox/`, `03-projects/`, `06-decisions/`, `09-outputs/` — so only the scaffold (READMEs,
+`*.example.*` templates, `.gitkeep`) is ever committed. Do your **real work in a separate private
+clone**, not in the template:
+
+1. Create a **private** repo and clone the template into a new folder (e.g. `WorkOS-live`).
+2. Point that clone's `origin` at your private repo; keep the public template as `upstream` (fetch
+   only) so you can pull improvements with `git fetch upstream && git merge upstream/main`.
+3. In the private clone, loosen `.gitignore` so your real work **is** tracked and backed up (keep
+   only the secrets/OS/temp rules). This divergence is intentional — never push that `.gitignore`
+   (or any personal content) to the public template; only push anonymous template improvements,
+   and do those from the template copy, not the working clone.
+
 ---
 
 ## 1. Intake questions (ask these first)

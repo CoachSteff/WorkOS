@@ -9,6 +9,28 @@
 01-context/examples/*
 !01-context/examples/.gitkeep
 
+# --- Personal work-product: never commit to the public template ---
+# Keep each folder's scaffold (README, .gitkeep, shipped templates); ignore anything you add.
+# (In a private working clone you can loosen this to back your real work up — see setup/SETUP.md.)
+00-inbox/*
+!00-inbox/README.md
+
+03-projects/active/*
+!03-projects/active/.gitkeep
+03-projects/waiting/*
+!03-projects/waiting/.gitkeep
+03-projects/archive/*
+!03-projects/archive/.gitkeep
+
+06-decisions/*
+!06-decisions/README.md
+!06-decisions/decision-template.md
+
+09-outputs/drafts/*
+!09-outputs/drafts/.gitkeep
+09-outputs/final/*
+!09-outputs/final/.gitkeep
+
 # Optional private files (opt-in — see 01-context/README.md)
 **/private/
 **/confidential/
