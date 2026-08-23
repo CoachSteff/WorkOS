@@ -5,4 +5,7 @@ or **Lint** appends an entry (see [`../schema/SCHEMA.md`](../schema/SCHEMA.md)).
 
 ---
 
-_No operations yet. Your first Ingest will add the first entry here._
+## 2026-08-22 — Initialized
+
+- Created the `raw/ · WorkOSWiki/ · schema/` structure from the setup templates.
+- No pages yet. Run your first **Ingest** (see `../schema/SCHEMA.md`) to seed the base.

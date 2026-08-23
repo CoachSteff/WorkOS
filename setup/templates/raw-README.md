@@ -22,5 +22,9 @@ Drop found material here: web clippings, PDFs, papers, exported files, datasets.
 
 ## How raw material becomes knowledge
 
+Source documents triaged out of a capture/inbox folder as durable reference knowledge land here
+first — this is the archive for source material, immutable and git-ignored — and only become
+knowledge once they are ingested.
+
 Run **Ingest** (see [`../schema/SCHEMA.md`](../schema/SCHEMA.md)): the source is summarised into a
 provenance page under `{{VAULT}}/sources/`, then folded into the relevant topic pages.

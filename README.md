@@ -9,7 +9,7 @@ Work OS, with a clean separation between an **anonymous, reusable instruction la
   <img src="docs/assets/workos-cartoon.jpeg" alt="Cartoon: on the left, a person clutches their head beside a laptop reading 'Context not saved' — lost context, every single new chat. On the right, a confident figure gestures at folders labelled WORK, PROFILE, PROJECTS and a STYLE file next to a 'WORK OS' USB stick marked CC BY-SA 4.0, with the caption: AI gets useful when it understands your situation, not when it gets smarter — build a system with files you own. Free WorkOS." width="800">
 </p>
 
-[![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)](https://github.com/CoachSteff/WorkOS/releases)
+[![Version](https://img.shields.io/badge/version-1.2.0-blue.svg)](https://github.com/CoachSteff/WorkOS/releases)
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-blue.svg)](LICENSE)
 ![Use this template](https://img.shields.io/badge/GitHub-Use%20this%20template-2ea44f?logo=github)
 ![Works with Claude Code and Cowork](https://img.shields.io/badge/Works%20with-Claude%20Code%20%C2%B7%20Cowork-8A63D2)
@@ -61,8 +61,9 @@ only the instruction layer you might share or contribute back — not your every
   (portable specs in `07-agents/`, Claude Code adapters in `.claude/agents/`).
 - **6 skills** — capture-and-classify, research-synthesis, meeting-to-actions, planning,
   decision-record, weekly-review (`.claude/skills/`).
-- **7 commands** — capture, process-inbox, daily-briefing, prepare-meeting, weekly-review,
-  audit-workos, privacy-check (`.claude/commands/`).
+- **10 commands** — capture, process-inbox, daily-briefing, prepare-meeting, weekly-review,
+  audit-workos, privacy-check, and the knowledge-base trio ingest, query-knowledge, lint-knowledge
+  (`.claude/commands/`).
 - **4 workflows** — with explicit approval points and dry-run defaults (`08-workflows/`).
 - **A "Session protocol"** in `CLAUDE.md` that tells any agent how to orient and which skill to use.
 - **Privacy & structure tooling** — `scripts/privacy_check.py`, `scripts/validate_structure.py`,
@@ -157,6 +158,9 @@ doesn't exist.
 | Situation | Use |
 |---|---|
 | Unsorted item to file | `capture`, then `process-inbox` |
+| A source to turn into durable knowledge | `ingest` |
+| A question the knowledge base may answer | `query-knowledge` |
+| Knowledge base health check | `lint-knowledge` |
 | A question needing sources | `research-analyst` / research-synthesis |
 | Meeting notes → actions | meeting-to-actions |
 | Turn a goal into a plan, agenda, or outline | `planner` / planning |
@@ -177,7 +181,7 @@ it, follow [`setup/LLMWIKI.md`](setup/LLMWIKI.md) and validate with `python3 set
 ```bash
 python3 scripts/validate_structure.py    # folder tree + required files present
 python3 scripts/privacy_check.py         # no personal data in the anonymous instruction layer
-python3 tests/run_tests.py               # structure + privacy + scanner self-test
+python3 tests/run_tests.py               # structure + privacy + scanner self-test + template drift
 ```
 
 > **Windows / Python:** if `python3` isn’t found, use `python`. The scripts use only the Python 3

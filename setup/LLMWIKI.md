@@ -87,8 +87,8 @@ seeds the base *and* demonstrates the loop. Good first sources (public, safe to 
 
 For each: save a clipping under `raw/web/`, write a dated provenance page in `{{VAULT}}/sources/`
 (with `aliases: [<id>]`), create one or more `concept`/`reference` pages in a topic bundle, create
-that bundle's `index.md` (from `schema/bundle-template.md`), update `{{VAULT}}/index.md`, and append
-to `{{VAULT}}/log.md`.
+that bundle's `index.md` (from `schema/bundle-template.md`, **including its
+`aliases: [<bundle-slug>]`**), update `{{VAULT}}/index.md`, and append to `{{VAULT}}/log.md`.
 
 ## 8. Open it in Obsidian
 
@@ -104,7 +104,11 @@ python3 setup/verify.py {{KNOWLEDGE_DIR}} {{VAULT}}
 
 It checks: the folder tree exists; no `{{…}}` placeholders remain; every `[[wikilink]]` resolves
 (by filename **or** alias, the way Obsidian resolves them); bundle `entries:` match files on disk;
-dated pages carry `aliases:`; and `raw/` material is git-ignored. Fix anything it flags.
+dated pages carry `aliases:`; every bundle `index.md` carries `aliases: [<bundle-slug>]`; and `raw/`
+material is git-ignored. Fix anything it flags.
+
+The link check is strict on purpose — an unresolvable `[[link]]` is a dead end in Obsidian, so the
+fix is always the page, never a looser check.
 
 ---
 
@@ -115,6 +119,13 @@ dated pages carry `aliases:`; and `raw/` material is git-ignored. Fix anything i
 - **Obsidian resolves `[[id]]` by filename, not the `id` field.** Living pages use
   `filename == id` (stable kebab-case, no date). Dated snapshot pages (`sources/`, `_lint/`) have
   `filename != id`, so they **must** include `aliases: [<id>]`, or their links break.
+- **Bundle indexes need `aliases:` as well — this bites on the very first ingest.** Every bundle
+  index is named `index.md`, so `[[<bundle-slug>]]` can never resolve by filename; and
+  `{{VAULT}}/index.md` is the master catalog *over the bundles*, so it links to every one of them.
+  Give each bundle `index.md` `aliases: [<bundle-slug>]` (its folder name) as you create it —
+  `schema/bundle-template.md` ships the field. Skip it and every catalog link breaks at once. Note
+  the rule "aliases are for pages whose filename ≠ `id`" does not cover this case: a bundle index
+  has no `id` at all.
 - **Vault name = folder name.** No display-name setting; pick the final name up front.
 - **`raw/` is private, `{{VAULT}}/` is the anonymous shareable layer.** Wiki pages summarise and
   cite `raw/…` by path — never paste raw text verbatim.
@@ -122,3 +133,6 @@ dated pages carry `aliases:`; and `raw/` material is git-ignored. Fix anything i
   `{{VAULT}}/index.md` is the master catalog over them.
 - **Anonymity:** never put real names/companies/clients/emails/locations in `{{VAULT}}/`,
   `schema/`, or templates — those belong in a private context folder (e.g. a Work OS `01-context/`).
+  `{{VAULT}}/` is the layer you would actually share, so give it an automated gate rather than
+  trusting review: point your repo's privacy scanner at `{{KNOWLEDGE_DIR}}/{{VAULT}}/` and
+  `{{KNOWLEDGE_DIR}}/schema/` (keep `raw/` out — it is non-anonymous by design).

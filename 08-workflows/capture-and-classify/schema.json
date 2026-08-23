@@ -16,7 +16,19 @@
           "filename": { "type": "string" },
           "user_specific": { "type": "boolean" },
           "duplicate_of": { "type": ["string", "null"] },
-          "approved": { "type": "boolean" }
+          "approved": { "type": "boolean" },
+          "requires_ingest": {
+            "type": "boolean",
+            "description": "Destination is the knowledge base: archive in 04-knowledge/raw/<type>/ and run Ingest per 04-knowledge/schema/SCHEMA.md."
+          },
+          "destination_confirmed": {
+            "type": "boolean",
+            "description": "The destination copy has been verified to exist. Required before the inbox copy may be cleared."
+          },
+          "inbox_cleared": {
+            "type": "boolean",
+            "description": "The 00-inbox/ copy was removed in the Clear stage. Only ever true when destination_confirmed is true."
+          }
         }
       }
     }

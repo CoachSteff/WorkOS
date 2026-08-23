@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the Work OS test suite: structure, privacy scan, and scanner unit tests.
+"""Run the Work OS test suite: structure, privacy scan, scanner unit tests, and template drift.
 
 Usage:
     python3 tests/run_tests.py
@@ -20,6 +20,8 @@ CHECKS = [
      [sys.executable, str(ROOT / "scripts" / "privacy_check.py"), "--quiet"]),
     ("privacy scanner detects leaks",
      [sys.executable, str(ROOT / "tests" / "privacy" / "test_privacy.py")]),
+    ("template drift (built knowledge files still carry their templates' content)",
+     [sys.executable, str(ROOT / "tests" / "drift" / "test_template_drift.py")]),
 ]
 
 

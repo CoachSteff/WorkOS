@@ -31,7 +31,8 @@ these files on this surface at all, ask the user to share the relevant one rathe
 
 ### Where things live
 - Who the user is, how they work → `01-context/`
-- Durable knowledge and references → `04-knowledge/` (see its README; may be an OKF wiki)
+- Durable knowledge and references → `04-knowledge/` — an OKF/LLM-wiki knowledge base operated per
+  `04-knowledge/schema/SCHEMA.md` (Ingest / Query / Lint); source documents live in its `raw/` layer
 - Active work → `03-projects/active/`; ongoing domains → `02-areas/`
 - Reusable templates → `05-templates/`; decisions → `06-decisions/`; deliverables → `09-outputs/`
 
@@ -39,6 +40,9 @@ these files on this surface at all, ask the user to share the relevant one rathe
 | Situation | Use |
 |---|---|
 | Unsorted item to file | `capture`, then `process-inbox` (capture-and-classify) |
+| A source to turn into durable knowledge | `/ingest` → `04-knowledge/schema/SCHEMA.md` §4 |
+| A question the knowledge base may answer | `/query-knowledge` → `SCHEMA.md` §5 |
+| Knowledge base health check | `/lint-knowledge` → `SCHEMA.md` §6 |
 | A question needing sources | research-analyst agent / research-synthesis skill |
 | Meeting notes → actions | meeting-to-actions skill |
 | Turn a goal into a plan, agenda, or outline | planner agent / planning skill |
@@ -49,6 +53,13 @@ these files on this surface at all, ask the user to share the relevant one rathe
 
 ### Starting new work
 - Quick capture → drop it in `00-inbox/` (or run `capture`); triage later with `process-inbox`.
+  `00-inbox/` is a **queue**: a triage run files each item and then clears its inbox copy, so the
+  folder ends up empty except for items flagged as unclear. Removing a filed item is authorised
+  once its content is verifiably filed at the destination named in the approved triage table —
+  nothing is removed before its destination copy exists, and this is not general delete authority.
+- Durable reference material → the source goes to `04-knowledge/raw/<type>/` and is then
+  **ingested** (`/ingest`) per `04-knowledge/schema/SCHEMA.md`. Filing to the knowledge base means
+  running Ingest, not copying a file into `04-knowledge/`.
 - New project → create `03-projects/active/<name>/` with an outcome, a status, and a next step;
   add a line to `01-context/projects.md`.
 
@@ -127,7 +138,10 @@ attribution required by the licence, not private working data). Do not add the a
 ## Safety rules
 
 - Never expose secrets.
-- Never delete or overwrite important material without approval.
+- Never delete or overwrite important material without approval. The one scoped exception is
+  clearing a `00-inbox/` copy whose content is verifiably filed at the destination named in the
+  approved triage table (see `08-workflows/capture-and-classify/approval-policy.md`) — never before
+  that destination copy exists.
 - Never send, publish, purchase, or modify external records without explicit approval.
 - Do not contact external integrations or perform external side effects without approval;
   prefer dry-run drafts the user can review first.
@@ -160,7 +174,8 @@ Require explicit human approval before:
 - sending email or messages;
 - publishing or modifying public content;
 - creating or modifying external records;
-- deleting or overwriting important files;
+- deleting or overwriting important files (except the scoped inbox-clear above, which the approved
+  triage table authorises);
 - moving files across protected areas;
 - reading or using live calendar or email data;
 - running any automation with external side effects.

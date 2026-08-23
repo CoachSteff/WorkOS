@@ -98,9 +98,9 @@ Ask all of the questions below, grouped as shown. Every question has a default s
     `planner`, `quality-reviewer`), a subset, or add your own? *(default: all four.)*
 11. **Skills** — install the six starter skills (`capture-and-classify`, `research-synthesis`,
     `meeting-to-actions`, `planning`, `decision-record`, `weekly-review`)? *(default: all.)*
-12. **Commands** — install the seven starter commands (`capture`, `process-inbox`,
-    `daily-briefing`, `prepare-meeting`, `weekly-review`, `audit-workos`, `privacy-check`)?
-    *(default: all.)*
+12. **Commands** — install the ten starter commands (`capture`, `process-inbox`,
+    `daily-briefing`, `prepare-meeting`, `weekly-review`, `audit-workos`, `privacy-check`, and —
+    with the knowledge base — `ingest`, `query-knowledge`, `lint-knowledge`)? *(default: all.)*
 13. **Workflows** — install the four workflow specs (`capture-and-classify`, `meeting-to-actions`,
     `research-to-brief`, `weekly-review`)? *(default: all.)*
 
@@ -212,14 +212,16 @@ Claude-specific config are load-bearing. Labels may be adapted to the user's Q2 
 
 ### Phase 4 — Privacy, validation, tests
 - `scripts/privacy_check.py` — scans the anonymous surface (`CLAUDE.md`, `README.md`, `.claude/`,
-  `07-agents/`, `08-workflows/`, `05-templates/`, `06-decisions/`, `setup/`, `tests/`) for emails,
+  `07-agents/`, `08-workflows/`, `05-templates/`, `06-decisions/`, `setup/`, `tests/`, and the
+  knowledge base's shareable layers `04-knowledge/<VAULT>/` + `04-knowledge/schema/`) for emails,
   phone numbers, token-like strings, absolute home paths, the Q9 protected terms, and private URLs.
   It **never** scans `01-context/` (the personal zone). Exit non-zero on findings.
 - `scripts/validate_structure.py` — asserts the tree, required READMEs, and agent/workflow/skill
   files all exist.
-- `tests/` — a runnable suite (`tests/run_tests.py`) covering structure, the anonymity scan, and a
+- `tests/` — a runnable suite (`tests/run_tests.py`) covering structure, the anonymity scan, a
   scanner self-test that plants a leak in a temp dir (so committed tests stay clean) and confirms
-  detection + that `01-context/` is refused as the anonymous surface.
+  detection + that `01-context/` is refused as the anonymous surface, and a template-drift check
+  that fails if a built `04-knowledge/` file has lost content its `setup/templates/` source carries.
 
 ### Phase 5 — Integrations (documented, not activated)
 - Document integrations under `04-knowledge/integrations/` per Q17 (purpose, read/write perms, data

@@ -15,8 +15,8 @@ rules, and the anonymity and no-side-effects-by-default gates.
 Two hard rules:
 
 1. **`{{VAULT}}/` is anonymous.** No real names, companies, clients, emails, or locations in wiki
-   pages. Personal specifics belong outside the wiki (e.g. a Work OS `01-context/`). `raw/` is the
-   only non-anonymous layer and is git-ignored.
+   pages. Personal specifics belong outside the wiki, in the private context folder (in a Work OS,
+   `01-context/`). `raw/` is the only non-anonymous layer and is git-ignored.
 2. **No external side effects by default.** Do not contact external integrations or perform
    external side effects without explicit approval; prefer dry-run, and use only fictional or
    public sources for seed content.

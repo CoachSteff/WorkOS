@@ -36,6 +36,11 @@ naming is used only for `{{VAULT}}/sources/` summaries and `_lint/` reports (whi
 those dated pages must carry `aliases: [<id>]` so their `[[id]]` links resolve in Obsidian (which
 matches links to filenames, not the `id` field).
 
+**Bundle indexes:** every bundle's index file is named `index.md`, so `[[bundle-slug]]` can never
+resolve by filename. Each bundle `index.md` must therefore carry `aliases: [<bundle-slug>]` — its
+folder name — or every link to that bundle from the master catalog breaks. This applies from the
+very first bundle you create; see [`bundle-template.md`](bundle-template.md).
+
 **In-body claims** are tagged `[fact | interpretation | assumption]`, each with a `source:`.
 Confidence is `high | medium | low`.
 
@@ -44,9 +49,12 @@ Confidence is `high | medium | low`.
 - **No-side-effects gate.** Do not contact external integrations or perform external side effects
   without explicit approval; prefer dry-run, use only fictional or public sources for seed content,
   and label sample output. Keep `{{VAULT}}/` shareable and `raw/` private.
-- **Anonymity gate.** `{{VAULT}}/` is anonymous — no real names, companies, clients, emails, or
-  locations. Personal specifics belong outside the wiki (e.g. a private context folder). When a
-  source contains such specifics, generalise them in the wiki page.
+- **Anonymity gate.** `{{VAULT}}/` is anonymous. Real names, companies, clients, emails, locations,
+  and personal preferences belong outside the wiki, in the private context folder — never in
+  `{{VAULT}}/`, `schema/`, or templates. When a source contains such specifics, generalise them in
+  the wiki page and, if worth keeping, file the specifics in that folder. This gate is the reason
+  the wiki is shareable, so it is also checked mechanically: the repo's privacy scanner covers the
+  wiki and schema layers. Run it before sharing.
 - **Copyright gate.** Summarise raw material; do not reproduce it verbatim in `{{VAULT}}/`. Cite the
   `raw/…` path so the claim remains traceable.
 - **Provenance gate.** Every non-obvious claim in a wiki page traces to a `source:` — a `raw/…`
@@ -67,7 +75,8 @@ Trigger: new material has landed in `raw/`, or the user points you at a source.
    pages in the right `{{VAULT}}/<topic>/` bundle. Add `[[wikilinks]]` between related pages. Bump
    each touched page's `updated:` date. A single ingest may touch several pages.
 4. **Update indexes.** Add/adjust entries in the bundle's `index.md` (bump its `version`) and in
-   `{{VAULT}}/index.md`.
+   `{{VAULT}}/index.md`. A newly created bundle index needs `aliases: [<bundle-slug>]`, or the
+   master catalog's `[[bundle-slug]]` link to it will not resolve.
 5. **Log it.** Append one entry to `{{VAULT}}/log.md`: date, source, pages touched, notable findings.
 
 ## 5. Query — answer from the wiki
@@ -89,8 +98,8 @@ Run periodically or on request. Scan `{{VAULT}}/` for:
 - **Low-confidence items** — `confidence: low` pages needing follow-up.
 - **Anonymity leaks** — any real name/company/client/email/location that slipped into `{{VAULT}}/`.
 - **Index drift** — bundle `entries:` or `{{VAULT}}/index.md` out of sync with files on disk.
-- **Missing aliases** — dated pages (filename ≠ `id`) lacking `aliases: [<id>]`, which would break
-  their `[[id]]` links in Obsidian.
+- **Missing aliases** — dated pages (filename ≠ `id`) lacking `aliases: [<id>]`, and bundle
+  `index.md` files lacking `aliases: [<bundle-slug>]`, which would break their links in Obsidian.
 
 Write the findings to `_lint/lint-<YYYY-MM-DD>.md` and append a one-line summary to
 `{{VAULT}}/log.md`. Do not auto-fix contradictions or delete pages without approval; propose fixes.

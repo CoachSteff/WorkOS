@@ -14,6 +14,11 @@ This runs:
 2. `scripts/privacy_check.py` — the anonymous surface is clean.
 3. `tests/privacy/test_privacy.py` — the scanner actually *detects* leaks (email, home path,
    protected term) and *refuses* to scan `01-context/` as the anonymous surface.
+4. `tests/drift/test_template_drift.py` — the built knowledge-base files under `04-knowledge/`
+   still carry everything their `setup/templates/` sources carry. Instances may add to a built
+   file; they may not silently drop a rule from it. (This is how the bundle-aliases rule and the
+   "missing aliases" lint item went missing from the built wiki while their templates kept them.)
+   Additions and re-wrapped lines pass; a dropped frontmatter key or a run of dropped words fails.
 
 ## Scenario docs (human-checked)
 - `agents/` — anonymity expectations for agent specs and adapters.

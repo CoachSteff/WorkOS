@@ -83,7 +83,19 @@ def main() -> int:
         if idm and idm.group(1) != f.stem and "aliases:" not in fm:
             problems.append(f"dated page needs aliases: {f.name} (id={idm.group(1)})")
 
-    # 6. raw/ contents git-ignored (best-effort; requires git)
+    # 6. Bundle indexes carry an alias (every bundle index is named index.md, so [[bundle-slug]]
+    #    can only resolve through aliases:)
+    for idx in vault.rglob("index.md") if vault.exists() else []:
+        if idx.parent == vault or idx.parent.name == "sources":
+            continue  # the master catalog is not a bundle; nothing links to it by slug
+        slug = idx.parent.name
+        m = re.search(r"aliases:\s*\[([^\]]*)\]", frontmatter(idx.read_text()))
+        aliases = {a.strip() for a in m.group(1).split(",")} if m else set()
+        if slug not in aliases:
+            problems.append(f"bundle {slug}/index.md needs aliases: [{slug}] "
+                            f"(otherwise [[{slug}]] cannot resolve)")
+
+    # 7. raw/ contents git-ignored (best-effort; requires git)
     probe = kdir / "raw" / "web" / ".verify-probe.md"
     try:
         probe.parent.mkdir(parents=True, exist_ok=True)

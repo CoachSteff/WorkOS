@@ -32,6 +32,6 @@ knowledge pages. The vault name in Obsidian is the folder name (`{{VAULT}}`).
 ## Anonymity
 
 `{{VAULT}}/` notes are **anonymous references**. Real names, companies, clients, emails, or
-locations belong outside the wiki (e.g. a Work OS `01-context/`), never in `{{VAULT}}/`, `schema/`,
-or templates. `raw/` may contain personal or copyrighted material, so it is git-ignored and never
+locations belong outside the wiki, in the private context folder (in a Work OS, `01-context/`),
+never in `{{VAULT}}/`, `schema/`, or templates. `raw/` may contain personal or copyrighted material, so it is git-ignored and never
 shared; wiki pages *summarise and cite* raw material, they never reproduce it verbatim.

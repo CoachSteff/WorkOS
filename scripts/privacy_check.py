@@ -35,13 +35,20 @@ SCAN_TARGETS = [
     "06-decisions",
     "setup",
     "tests",
+    # The knowledge base's shareable layers. `04-knowledge/raw/` is deliberately excluded: it is
+    # documented as the non-anonymous layer and is git-ignored, so scanning it is guaranteed noise.
+    "04-knowledge/WorkOSWiki",
+    "04-knowledge/schema",
 ]
 
 # Personal-data zone — allowed to contain identifiers; never scanned as "must be clean".
 PRIVATE_PREFIXES = ["01-context"]
 
-# Files/dirs to skip entirely.
-SKIP_NAMES = {".git", ".DS_Store", "__pycache__", ".cache", "tmp", "node_modules"}
+# Files/dirs to skip entirely. `.obsidian`/`.trash` are Obsidian's per-machine vault config: they
+# sit inside the wiki folder but are git-ignored, are not knowledge, and their JSON trips the
+# numeric heuristics.
+SKIP_NAMES = {".git", ".DS_Store", "__pycache__", ".cache", "tmp", "node_modules",
+              ".obsidian", ".trash"}
 TEXT_SUFFIXES = {".md", ".txt", ".json", ".yaml", ".yml", ".py", ".sh", ".toml", ".cfg", ""}
 
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
