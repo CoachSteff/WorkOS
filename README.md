@@ -1,5 +1,21 @@
 # WorkOS — Your Private AI Work OS
 
+A portable, file-based AI work system for knowledge workers. By Steff Vanhaverbeke, [CoachSteff.live](https://coachsteff.live).
+
+[![Release](https://img.shields.io/github/v/release/CoachSteff/WorkOS?label=release)](https://github.com/CoachSteff/WorkOS/releases)
+[![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-blue.svg)](LICENSE)
+[![Brand: all rights reserved](https://img.shields.io/badge/brand-all%20rights%20reserved-393939)](TRADEMARKS.md)
+[![Keep a Changelog](https://img.shields.io/badge/changelog-keep%20a%20changelog-393939)](CHANGELOG.md)
+![Use this template](https://img.shields.io/badge/GitHub-Use%20this%20template-2ea44f?logo=github)
+![Works with Claude Code and Cowork](https://img.shields.io/badge/Works%20with-Claude%20Code%20%C2%B7%20Cowork-8A63D2)
+![Cross-platform](https://img.shields.io/badge/OS-macOS%20%C2%B7%20Linux%20%C2%B7%20Windows-informational)
+[![Educational example](https://img.shields.io/badge/purpose-educational%20example-7E00FF)](CONTRIBUTING.md)
+[![Contributions: not accepted](https://img.shields.io/badge/contributions-not%20accepted-A61C38)](CONTRIBUTING.md)
+
+> **An example for educational purposes.** This is a teaching template for professional knowledge workers. Use it as-is,
+> or fork it and make it your own; please do not contribute to it. No issues or pull requests, see
+> [CONTRIBUTING.md](CONTRIBUTING.md).
+
 A portable, file-based **work operating system** you drive with an AI agent — Claude Code, Claude
 Cowork, or any agent that can read your files. Clone it, fill in your context, and it becomes *your*
 Work OS, with a clean separation between an **anonymous, reusable instruction layer** and your
@@ -8,15 +24,6 @@ Work OS, with a clean separation between an **anonymous, reusable instruction la
 <p align="center">
   <img src="docs/assets/workos-cartoon.jpeg" alt="Cartoon: on the left, a person clutches their head beside a laptop reading 'Context not saved' — lost context, every single new chat. On the right, a confident figure gestures at folders labelled WORK, PROFILE, PROJECTS and a STYLE file next to a 'WORK OS' USB stick marked CC BY-SA 4.0, with the caption: AI gets useful when it understands your situation, not when it gets smarter — build a system with files you own. Free WorkOS." width="800">
 </p>
-
-[![Version](https://img.shields.io/badge/version-1.2.0-blue.svg)](https://github.com/CoachSteff/WorkOS/releases)
-[![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-blue.svg)](LICENSE)
-![Use this template](https://img.shields.io/badge/GitHub-Use%20this%20template-2ea44f?logo=github)
-![Works with Claude Code and Cowork](https://img.shields.io/badge/Works%20with-Claude%20Code%20%C2%B7%20Cowork-8A63D2)
-![Cross-platform](https://img.shields.io/badge/OS-macOS%20%C2%B7%20Linux%20%C2%B7%20Windows-informational)
-
-> Built as a teaching template for professional knowledge workers. Use it as-is, or fork it and
-> make it your own.
 
 ## Contents
 
@@ -53,7 +60,7 @@ Two design rules make that possible:
 
 This split keeps the template *shareable* — it is not a restriction on you. Real names, clients, and
 preferences in `01-context/` are exactly what belongs there, not a leak. The anonymity rule governs
-only the instruction layer you might share or contribute back — not your everyday work.
+only the instruction layer you might share — not your everyday work.
 
 ## What's inside
 
@@ -188,7 +195,7 @@ python3 tests/run_tests.py               # structure + privacy + scanner self-te
 > standard library and relative paths, so they run identically on macOS, Linux, and Windows.
 
 The structure check is handy any time. The **privacy scan** matters most before you *share your
-instruction files or contribute upstream* — for your own daily use you can skip it.
+instruction files* — for your own daily use you can skip it.
 
 ## For educators & students
 
@@ -204,8 +211,7 @@ own data, and you won’t trip over privacy warnings during normal daily use.
 
 - **Personal data never ships.** Only `01-context/*.example.*` templates, the README, and
   `examples/.gitkeep` are tracked; your filled-in files are git-ignored.
-- **Anonymity is checkable — when you need it.** Planning to share your instruction files or
-  contribute upstream? `scripts/privacy_check.py` scans the *instruction layer* (never your
+- **Anonymity is checkable — when you need it.** Planning to share your instruction files? `scripts/privacy_check.py` scans the *instruction layer* (never your
   `01-context/`) for leaked emails, tokens, home paths, and any terms you list in
   `01-context/protected-terms.txt`. It’s an optional pre-share check, not daily hygiene.
 - **Safe by default.** The agent does read-only work and drafts freely, but sending, publishing,
@@ -216,10 +222,9 @@ own data, and you won’t trip over privacy warnings during normal daily use.
 
 ## Contributing
 
-Issues and pull requests are welcome — improvements to the generic instruction layer, agents,
-skills, workflows, templates, or docs. Please keep every contribution **anonymous**: no personal
-names, companies, clients, or private examples in any instruction file (personalisation belongs in
-`01-context/`, which is git-ignored). Run `python3 tests/run_tests.py` before opening a PR.
+This repository does not take contributions. It is published as an educational example: copy it, fork it or use it as a
+template and adapt it under CC BY-SA 4.0, without the CoachSteff brand. See [CONTRIBUTING.md](CONTRIBUTING.md) and
+[TRADEMARKS.md](TRADEMARKS.md).
 
 ## License
 

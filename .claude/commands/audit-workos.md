@@ -4,9 +4,9 @@ description: Audit the Work OS structure and anonymity, and report issues.
 
 # /audit-workos
 
-> **Optional — most useful before sharing or contributing.** The structure check is fine to run any
-> time; the anonymity portion matters when you plan to share your instruction files or contribute
-> upstream, not for everyday use.
+> **Optional — most useful before sharing.** The structure check is fine to run any
+> time; the anonymity portion matters when you plan to share your instruction files,
+> not for everyday use.
 
 Check the health of the Work OS.
 

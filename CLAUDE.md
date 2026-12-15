@@ -125,8 +125,7 @@ names, companies, clients, emails, locations, or personal preferences in:
 
 **This protects the shareable layer, not your data.** Your real context lives under `01-context/`
 (git-ignored) — names, clients, priorities, and preferences there are exactly what belongs there,
-not a leak. You only need this rule when editing shared instruction files or **contributing
-improvements upstream**; your everyday work under `01-context/`, `03-projects/`, `09-outputs/`, and
+not a leak. You only need this rule when editing instruction files you plan to **share**; your everyday work under `01-context/`, `03-projects/`, `09-outputs/`, and
 the rest is unaffected. When personalisation is needed, read only the narrowest relevant file under
 `01-context/`, and never copy its contents into an instruction file.
 

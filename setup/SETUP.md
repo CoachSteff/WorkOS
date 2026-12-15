@@ -20,7 +20,7 @@ creating anything. Build in the phase order of §3. Keep the invariants in §6 t
 > **This becomes the user's own instance.** Their real context goes in `01-context/` and that is
 > exactly where it belongs — not a leak. The anonymity rule below keeps the *shareable instruction
 > layer* reusable for the next person; it does not restrict what the user puts in `01-context/`, and
-> the privacy scan is a pre-share / contribution check, not everyday hygiene.
+> the privacy scan is a pre-share check, not everyday hygiene.
 
 ---
 
